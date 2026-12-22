@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Evaluation Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0ea5e9;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        .header-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        .avg-row {
+            background-color: #eff6ff !important;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-weight: bold;
+        }
+        /* CM Table Styling */
+        .cm-table {
+            max-width: 500px;
+            margin: 10px auto;
+        }
+        .cm-corner { background-color: #f8fafc; font-style: italic; }
+        .cm-header-actual { background-color: #e2e8f0; }
+        .cm-label { background-color: #f8fafc; font-weight: 600; text-align: left; }
+        .cell-tp { background-color: #dcfce7; color: #166534; }
+        .cell-tn { background-color: #dcfce7; color: #166534; }
+        .cell-fp { background-color: #fee2e2; color: #991b1b; }
+        .cell-fn { background-color: #fef3c7; color: #92400e; }
+        .cm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media(max-width: 768px) {
+            .cm-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-box">
+        <h1>📊 ผลการประเมินโมเดลการจัดกลุ่มพนักงาน (Model Evaluation Report)</h1>
+        <p>การทดสอบ 5-Fold Stratified Cross Validation (Naive Bayes, Decision Tree, K-NN)</p>
+    </div>
+
+    <div class="card">
+        <h2>🏆 ตารางสรุปเปรียบเทียบค่าเฉลี่ย (Average Summary) ทั้ง 3 วิธีการ</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>วิธีการ (Algorithm)</th>
+                    <th>Average Accuracy (%)</th>
+                    <th>Average Precision (%)</th>
+                    <th>Average Recall (%)</th>
+                    <th>Average F-Measure (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td><strong>Naive Bayes</strong></td>
+                    <td>57.17%</td>
+                    <td>54.23%</td>
+                    <td>51.37%</td>
+                    <td>48.02%</td>
+                </tr>
+    
+                <tr>
+                    <td><strong>Decision Tree</strong></td>
+                    <td>56.39%</td>
+                    <td>54.02%</td>
+                    <td>54.23%</td>
+                    <td>51.42%</td>
+                </tr>
+    
+                <tr>
+                    <td><strong>K-NN (K=5)</strong></td>
+                    <td>54.88%</td>
+                    <td>52.35%</td>
+                    <td>51.84%</td>
+                    <td>51.28%</td>
+                </tr>
+    
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2><span class="badge">Model</span> รายงานประสิทธิภาพ: Naive Bayes</h2>
+        
+        <h3>ตารางวัดผล 5-Fold Cross Validation</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fold</th>
+                    <th>Accuracy (%)</th>
+                    <th>Precision (Macro %)</th>
+                    <th>Recall (Macro %)</th>
+                    <th>F-Measure (Macro %)</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+                <tr>
+                    <td>Fold 1</td>
+                    <td>50.00%</td>
+                    <td>41.54%</td>
+                    <td>44.32%</td>
+                    <td>41.09%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 2</td>
+                    <td>60.38%</td>
+                    <td>56.11%</td>
+                    <td>53.27%</td>
+                    <td>50.16%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 3</td>
+                    <td>62.26%</td>
+                    <td>68.11%</td>
+                    <td>55.21%</td>
+                    <td>49.04%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 4</td>
+                    <td>56.60%</td>
+                    <td>51.77%</td>
+                    <td>51.03%</td>
+                    <td>47.57%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 5</td>
+                    <td>56.60%</td>
+                    <td>53.60%</td>
+                    <td>53.01%</td>
+                    <td>52.25%</td>
+                </tr>
+        
+                <tr class="avg-row">
+                    <td>>> Average (ค่าเฉลี่ย) &lt;&lt;</td>
+                    <td>57.17%</td>
+                    <td>54.23%</td>
+                    <td>51.37%</td>
+                    <td>48.02%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cm-grid">
+            <div>
+                <h3>Total Confusion Matrix (รวม 5 Folds)</h3>
+                
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="cm-corner">ค่าทำนาย (Predicted)</th>
+                <th colspan="2" class="cm-header-actual">ค่าจริง (Actual)</th>
+            </tr>
+            <tr>
+                <th>จริง: High</th>
+                <th>จริง: Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="cm-label">ทำนาย: High</td>
+                <td class="cell-tp"><strong>TP</strong> = 131</td>
+                <td class="cell-fp"><strong>FP</strong> = 88</td>
+            </tr>
+            <tr>
+                <td class="cm-label">ทำนาย: Standard</td>
+                <td class="cell-fn"><strong>FN</strong> = 26</td>
+                <td class="cell-tn"><strong>TN</strong> = 21</td>
+            </tr>
+        </tbody>
+    </table>
+    
+            </div>
+            <div>
+                <h3>Average Confusion Matrix (เฉลี่ยต่อ Fold)</h3>
+                
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="cm-corner">ค่าทำนาย (Predicted)</th>
+                <th colspan="2" class="cm-header-actual">ค่าจริง (Actual)</th>
+            </tr>
+            <tr>
+                <th>จริง: High</th>
+                <th>จริง: Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="cm-label">ทำนาย: High</td>
+                <td class="cell-tp"><strong>TP</strong> = 26.20</td>
+                <td class="cell-fp"><strong>FP</strong> = 17.60</td>
+            </tr>
+            <tr>
+                <td class="cm-label">ทำนาย: Standard</td>
+                <td class="cell-fn"><strong>FN</strong> = 5.20</td>
+                <td class="cell-tn"><strong>TN</strong> = 4.20</td>
+            </tr>
+        </tbody>
+    </table>
+    
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2><span class="badge">Model</span> รายงานประสิทธิภาพ: Decision Tree</h2>
+        
+        <h3>ตารางวัดผล 5-Fold Cross Validation</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fold</th>
+                    <th>Accuracy (%)</th>
+                    <th>Precision (Macro %)</th>
+                    <th>Recall (Macro %)</th>
+                    <th>F-Measure (Macro %)</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+                <tr>
+                    <td>Fold 1</td>
+                    <td>55.56%</td>
+                    <td>54.58%</td>
+                    <td>54.69%</td>
+                    <td>54.56%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 2</td>
+                    <td>54.72%</td>
+                    <td>51.93%</td>
+                    <td>51.86%</td>
+                    <td>51.82%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 3</td>
+                    <td>56.60%</td>
+                    <td>45.67%</td>
+                    <td>49.05%</td>
+                    <td>39.80%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 4</td>
+                    <td>58.49%</td>
+                    <td>56.08%</td>
+                    <td>55.28%</td>
+                    <td>54.88%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 5</td>
+                    <td>56.60%</td>
+                    <td>61.82%</td>
+                    <td>60.26%</td>
+                    <td>56.04%</td>
+                </tr>
+        
+                <tr class="avg-row">
+                    <td>>> Average (ค่าเฉลี่ย) &lt;&lt;</td>
+                    <td>56.39%</td>
+                    <td>54.02%</td>
+                    <td>54.23%</td>
+                    <td>51.42%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cm-grid">
+            <div>
+                <h3>Total Confusion Matrix (รวม 5 Folds)</h3>
+                
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="cm-corner">ค่าทำนาย (Predicted)</th>
+                <th colspan="2" class="cm-header-actual">ค่าจริง (Actual)</th>
+            </tr>
+            <tr>
+                <th>จริง: High</th>
+                <th>จริง: Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="cm-label">ทำนาย: High</td>
+                <td class="cell-tp"><strong>TP</strong> = 104</td>
+                <td class="cell-fp"><strong>FP</strong> = 63</td>
+            </tr>
+            <tr>
+                <td class="cm-label">ทำนาย: Standard</td>
+                <td class="cell-fn"><strong>FN</strong> = 53</td>
+                <td class="cell-tn"><strong>TN</strong> = 46</td>
+            </tr>
+        </tbody>
+    </table>
+    
+            </div>
+            <div>
+                <h3>Average Confusion Matrix (เฉลี่ยต่อ Fold)</h3>
+                
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="cm-corner">ค่าทำนาย (Predicted)</th>
+                <th colspan="2" class="cm-header-actual">ค่าจริง (Actual)</th>
+            </tr>
+            <tr>
+                <th>จริง: High</th>
+                <th>จริง: Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="cm-label">ทำนาย: High</td>
+                <td class="cell-tp"><strong>TP</strong> = 20.80</td>
+                <td class="cell-fp"><strong>FP</strong> = 12.60</td>
+            </tr>
+            <tr>
+                <td class="cm-label">ทำนาย: Standard</td>
+                <td class="cell-fn"><strong>FN</strong> = 10.60</td>
+                <td class="cell-tn"><strong>TN</strong> = 9.20</td>
+            </tr>
+        </tbody>
+    </table>
+    
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2><span class="badge">Model</span> รายงานประสิทธิภาพ: K-NN (K=5)</h2>
+        
+        <h3>ตารางวัดผล 5-Fold Cross Validation</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fold</th>
+                    <th>Accuracy (%)</th>
+                    <th>Precision (Macro %)</th>
+                    <th>Recall (Macro %)</th>
+                    <th>F-Measure (Macro %)</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+                <tr>
+                    <td>Fold 1</td>
+                    <td>57.41%</td>
+                    <td>55.11%</td>
+                    <td>54.83%</td>
+                    <td>54.79%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 2</td>
+                    <td>45.28%</td>
+                    <td>42.27%</td>
+                    <td>42.41%</td>
+                    <td>42.33%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 3</td>
+                    <td>58.49%</td>
+                    <td>55.23%</td>
+                    <td>53.30%</td>
+                    <td>50.76%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 4</td>
+                    <td>64.15%</td>
+                    <td>62.77%</td>
+                    <td>62.10%</td>
+                    <td>62.21%</td>
+                </tr>
+        
+                <tr>
+                    <td>Fold 5</td>
+                    <td>49.06%</td>
+                    <td>46.36%</td>
+                    <td>46.55%</td>
+                    <td>46.30%</td>
+                </tr>
+        
+                <tr class="avg-row">
+                    <td>>> Average (ค่าเฉลี่ย) &lt;&lt;</td>
+                    <td>54.88%</td>
+                    <td>52.35%</td>
+                    <td>51.84%</td>
+                    <td>51.28%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cm-grid">
+            <div>
+                <h3>Total Confusion Matrix (รวม 5 Folds)</h3>
+                
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="cm-corner">ค่าทำนาย (Predicted)</th>
+                <th colspan="2" class="cm-header-actual">ค่าจริง (Actual)</th>
+            </tr>
+            <tr>
+                <th>จริง: High</th>
+                <th>จริง: Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="cm-label">ทำนาย: High</td>
+                <td class="cell-tp"><strong>TP</strong> = 108</td>
+                <td class="cell-fp"><strong>FP</strong> = 71</td>
+            </tr>
+            <tr>
+                <td class="cm-label">ทำนาย: Standard</td>
+                <td class="cell-fn"><strong>FN</strong> = 49</td>
+                <td class="cell-tn"><strong>TN</strong> = 38</td>
+            </tr>
+        </tbody>
+    </table>
+    
+            </div>
+            <div>
+                <h3>Average Confusion Matrix (เฉลี่ยต่อ Fold)</h3>
+                
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="cm-corner">ค่าทำนาย (Predicted)</th>
+                <th colspan="2" class="cm-header-actual">ค่าจริง (Actual)</th>
+            </tr>
+            <tr>
+                <th>จริง: High</th>
+                <th>จริง: Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="cm-label">ทำนาย: High</td>
+                <td class="cell-tp"><strong>TP</strong> = 21.60</td>
+                <td class="cell-fp"><strong>FP</strong> = 14.20</td>
+            </tr>
+            <tr>
+                <td class="cm-label">ทำนาย: Standard</td>
+                <td class="cell-fn"><strong>FN</strong> = 9.80</td>
+                <td class="cell-tn"><strong>TN</strong> = 7.60</td>
+            </tr>
+        </tbody>
+    </table>
+    
+            </div>
+        </div>
+    </div>
+    
+</div>
+</body>
+</html>
